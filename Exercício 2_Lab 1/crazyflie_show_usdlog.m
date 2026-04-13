@@ -8,6 +8,7 @@ array = dlmread(csvfilename,',',1,0);
 
 % get data from table (octave)
 time = array(:,1)'*1e-3;
+dt = mean(time(2:end)-time(1:end-1)); % estimate of sample time
 pos = array(:,2:4)';
 vel = array(:,5:7)';
 lbd = array(:,8:10)'*pi/180;
@@ -18,7 +19,6 @@ motors = array(:,18:21)';
 
 % convert date to print format
 t = time - time(1);
-dt = mean(t(2:end)-t(1:end-1)); % estimate of sample time
 x = [pos;vel;lbd;om];
 x_ref = [pos_ref;0*vel;lbd*0;om*0];
 x_ref(9,:) = yaw_ref;
